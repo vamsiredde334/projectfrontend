@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background:#ffffff;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            font-family:Arial, sans-serif;
+            color:#222;
+        }
+
+        .wish-box{
+            background:#ffffff;
+            width:420px;
+            padding:60px 45px;
+            text-align:center;
+            border-radius:16px;
+            border:1px solid #e5e5e5;
+            box-shadow:0px 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .wish-box img{
+            width:95px;
+            opacity:0.85;
+            margin-bottom:25px;
+        }
+
+        h2{
+            font-size:24px;
+            font-weight:600;
+            margin:0;
+            margin-bottom:10px;
+            color:#000;
+        }
+
+        p{
+            color:#666;
+            font-size:15px;
+            margin-bottom:30px;
+        }
+
+        .shop-btn{
+            display:inline-block;
+            width:100%;
+            padding:14px;
+            background:#5b36f3;
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .shop-btn:hover{
+            background:#4524e3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wish-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="wishlist">
+    <h2>Your wishlist is empty</h2>
+    <p>Save your favorite items here to view them later.</p>
+    <a href="all/all.html" class="shop-btn">Browse Products</a>
+</div>
+
+</body>
+</html>

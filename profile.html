@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+
+    <style>
+        body{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background: #fff;
+            width: 380px;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0px 5px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .logo{
+            margin-bottom: 15px;
+        }
+
+        h2{
+            margin: 0;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .sub{
+            color: #666;
+            font-size: 14px;
+            margin: 6px 0 25px;
+        }
+
+        .shop-btn{
+            width: 100%;
+            background: #5a35f2;
+            color: #fff;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover{
+            background: #4d28e6;
+        }
+
+        .divider{
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after{
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #ddd;
+            margin: 0 15px;
+        }
+
+        input{
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus{
+            border-color: #5a35f2;
+        }
+
+        .continue-btn{
+            width: 100%;
+            margin-top: 20px;
+            background: #eaeaea;
+            color: #444;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .error{
+            color: red;
+            font-size: 14px;
+            margin-top: 6px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img class="logo" src="logo1.avif" width="45">
+
+    <h2>Sign in</h2>
+    <p class="sub">Choose how you'd like to sign in</p>
+
+    <button class="shop-btn">Sign in with Facebook</button>
+
+    <div class="divider">or</div>
+
+    <form id="loginForm">
+        <input type="text" id="email" placeholder="Email">
+        <p class="error" id="errorText">Please enter a valid email</p>
+
+        <button type="submit" class="continue-btn">Continue</button>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const errorText = document.getElementById('errorText');
+
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if(!pattern.test(email)){
+            errorText.style.display = "block";
+            emailInput.style.borderColor = "red";
+        } else {
+            errorText.style.display = "none";
+            emailInput.style.borderColor = "#5a35f2";
+            alert("Login Successful ✅");
+        }
+    });
+</script>
+
+</body>
+</html>

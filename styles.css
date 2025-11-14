@@ -1,0 +1,136 @@
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* NAVBAR */
+header{
+    width: 100%;
+    height: 100px;
+    background: #000000;
+    border-bottom: 1px solid #e2e2e2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    color: white;
+}
+
+.navbar{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 12px 35px;
+    font-family: Arial, sans-serif;
+    color: #fffdfd;
+}
+
+.navbar p{
+    padding: 25px 15px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+}
+
+.navbar p:hover{
+    color: #5b36f3;
+}
+
+
+
+.border a, .border i{
+    ;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.border i:hover{
+    color: #5b36f3;
+}
+
+/* LOGO */
+.logo{
+    width: 80px;
+    height: 55px;
+    background: url('logo1.avif') center/cover no-repeat;
+}
+
+
+/* SLIDER CONTAINER */
+.side-slider{
+    width: 100%;
+    height: 80vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* HIDE RADIO BUTTONS */
+.side-slider input{
+    display: none;
+}
+
+/* SLIDES WRAPPER */
+.slides{
+    width: 300%;
+    height: 100%;
+    display: flex;
+    transition: 0.6s ease-in-out;
+}
+
+/* EACH SLIDE */
+.slide{
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* SLIDE CONTROLS WHEN CLICK DOTS */
+#slide-1:checked ~ .slides{
+    margin-left: 0%;
+}
+#slide-2:checked ~ .slides{
+    margin-left: -100%;
+}
+#slide-3:checked ~ .slides{
+    margin-left: -200%;
+}
+
+/* DOTS */
+.dots{
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dots label{
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #bbb;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#slide-1:checked ~ .dots label:nth-child(1),
+#slide-2:checked ~ .dots label:nth-child(2),
+#slide-3:checked ~ .dots label:nth-child(3){
+    background: #5b36f3;
+}
+
+/* AUTO SLIDE */
+@keyframes slideAnimation{
+    0%{margin-left: 0%;}
+    33%{margin-left: -100%;}
+    66%{margin-left: -200%;}
+    100%{margin-left: 0%;}
+}
+.slides{
+    animation: slideAnimation 15s infinite;
+}

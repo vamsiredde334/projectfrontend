@@ -1,0 +1,218 @@
+*{
+    margin:0;
+    font-family: arial;
+    border: border-box;
+    
+}
+
+.navbar{
+    height: 90px;
+    background-color : black;
+    color:white;
+    display: flex;;
+
+
+}
+
+.navlogo{
+    height: 88px;
+    width: 120px;
+    display:flex;
+    align-items: center;
+
+
+}
+.logo{
+    background-image: url("logo1.avif");
+    background-size: cover;
+    height: 88px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+}
+
+.border{
+    border:2 px solid transparent;
+    
+}
+
+.border:hover{
+    border: 2px solid white;
+}
+
+.navsec{
+    color:white;
+
+  }
+
+  a {
+  color: #fff;
+  text-decoration: none;
+}
+a:visited {
+  color: #fff;
+}
+
+a:hover {
+  color:red;
+}
+
+.navsec1, .navsec2, .navsec3,.navsec4,.navsec5,.navsec6 ,.navsec7{
+    padding:32px;
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    text-decoration: none;
+}
+
+.like,.like1,.like2,.like3,.like4{
+    padding: 35px 10px;
+    color: red;
+    text-decoration: white;
+
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Slider stays below header */
+.side-slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;     /* full hero height */
+  overflow: hidden;
+}
+
+/* Wrapper for slide movement */
+.slides {
+  display: flex;
+  width: 300%;       /* 3 slides = 300% */
+  height: 100%;
+  transition: transform 1.4s ease; /* smooth */
+}
+
+/* Each slide */
+.slide {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Hide radio buttons */
+input[type="radio"] {
+  display: none;
+}
+
+/* Slide positions */
+#slide-1:checked ~ .slides { transform: translateX(0); }
+#slide-2:checked ~ .slides { transform: translateX(-100%); }
+#slide-3:checked ~ .slides { transform: translateX(-200%); }
+
+/* Dots (Navigation) */
+.dots {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+
+.dots label {
+  width: 15px;
+  height: 15px;
+  background: #ffffffaa;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#slide-1:checked ~ .dots label:nth-child(1),
+#slide-2:checked ~ .dots label:nth-child(2),
+#slide-3:checked ~ .dots label:nth-child(3) {
+  background: #fff;
+  scale: 1.2;
+}
+
+/* AUTO SLIDE ANIMATION */
+@keyframes autoSlide {
+  0%   { transform: translateX(0%); }
+  33%  { transform: translateX(-100%); }
+  66%  { transform: translateX(-200%); }
+  100% { transform: translateX(0%); }
+}
+
+.slides {
+  animation: autoSlide 12s infinite;
+}
+/* When user clicks a dot, stop auto-slide override */
+input[type="radio"]:checked ~ .slides {
+  animation: none;
+}
+ /* ===== RESPONSIVE SLIDER ===== */
+@media (max-width: 1024px) {
+  .side-slider {
+    height: 80vh; /* slightly smaller for tablets */
+  }
+
+  .navbar {
+    height: 75px;
+  }
+
+  .navsec1, .navsec2, .navsec3, .navsec4, .navsec5, .navsec6, .navsec7 {
+    padding: 24px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .side-slider {
+    height: 60vh; /* mobile landscape/tablet portrait */
+  }
+
+  .navbar {
+    height: 70px;
+  }
+
+  .logo {
+    height: 70px;
+  }
+
+  .navsec1, .navsec2, .navsec3, .navsec4, .navsec5, .navsec6, .navsec7 {
+    padding: 18px;
+    font-size: 15px;
+  }
+
+  .dots {
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .side-slider {
+    height: 45vh; /* small phones */
+  }
+
+  .navbar {
+    height: 60px;
+    flex-wrap: nowrap;
+    overflow-x: auto; /* allows scroll if items too wide */
+  }
+
+  .navsec1, .navsec2, .navsec3, .navsec4, .navsec5, .navsec6, .navsec7 {
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .dots label {
+    width: 10px;
+    height: 10px;
+  }
+}

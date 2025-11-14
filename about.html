@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - TONES Fashion</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background:#ffffff;
+            font-family: Arial, sans-serif;
+            color:#000;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:60px auto;
+            padding:0 25px;
+        }
+
+        h1{
+            text-align:center;
+            font-size:38px;
+            margin-bottom:10px;
+            font-weight:600;
+        }
+
+        .line{
+            width:70px;
+            height:3px;
+            background:#5b36f3;
+            margin:0 auto 50px;
+            border-radius:2px;
+        }
+
+        .section{
+            display:flex;
+            justify-content:space-between;
+            gap:40px;
+            margin-bottom:60px;
+        }
+
+        .section:nth-child(even){
+            flex-direction: row-reverse;
+        }
+
+        .section div{
+            flex:1;
+        }
+
+        h2{
+            font-size:26px;
+            margin-bottom:10px;
+            color:#111;
+        }
+
+        p{
+            color:#555;
+            font-size:16px;
+            line-height:1.7;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width:800px){
+            .section, .section:nth-child(even){
+                flex-direction:column;
+                text-align:center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>About Us</h1>
+    <div class="line"></div>
+
+    <div class="section">
+        <div>
+            <h2>What We Are</h2>
+            <p>
+                At TONES Fashion, we believe in more than just clothing – we believe in creating experiences.
+                Founded with a passion for style and individuality, TONES is a brand that celebrates the vibrant
+                spectrum of life. Each piece is thoughtfully designed to empower you to express your unique identity,
+                blending comfort, quality, and timeless appeal.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div>
+            <h2>Our Philosophy</h2>
+            <p>
+                We draw inspiration from the world around us, embracing colors, cultures, and creativity.
+                Our name, "TONES," symbolizes the diversity of hues and shades in life and fashion,
+                echoing our commitment to inclusivity and self-expression.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div>
+            <h2>Join the TONES Family</h2>
+            <p>
+                Whether you’re stepping into a casual day out, a festive celebration, or a stylish evening,
+                TONES Fashion is your go-to destination for outfits that make you feel confident and unstoppable.
+                Let’s celebrate the tones of life – because every shade tells a story.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+

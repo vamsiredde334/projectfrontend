@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Shop</title>
+
+<style>
+body{font-family:poppins;background:#fff;padding:20px;}
+.product{display:inline-block;width:180px;padding:12px;border:1px solid #d7e2ff;border-radius:8px;
+text-align:center;margin:10px;box-shadow:0 0 8px rgba(0,0,0,0.1);}
+.product img{width:100%;border-radius:6px;}
+.add-cart{padding:8px 14px;background:#0051ff;color:white;border:none;border-radius:6px;cursor:pointer;}
+.add-cart:hover{background:#0023a3;}
+#cart-btn{position:fixed;top:20px;right:20px;padding:10px 18px;background:#0030a8;color:white;
+text-decoration:none;border-radius:6px;}
+</style>
+
+</head>
+<body>
+
+<!-- 👇 Updated link to cartt.html -->
+<a id="cart-btn" href="cartt.html">Go to Cart 🛒</a>
+
+<div class="product">
+  <img src="shirt1.jpg">
+  <p class="product-name"><div class="product-card">
+        <div class="product-img-box" style="background:#30414f;">
+            <img class= "s11"src="../acc/a6.png" alt="Product 3">
+        </div>
+        <div class="product-name">Perfume Rose</div>
+        <div class="price-row">
+            <span class="price-old">Rs. 2,999.00</span>
+            <span class="price-new">Rs. 899.00</span>
+        </div>
+        <div class="stock">
+            <div class="stock-dot"></div>
+            3 in stock
+        </div>
+        <div>
+            <button class="add-cart" onclick="addToCart('Black Shirt')">Add to Cart</button>
+        </div>
+    </div></p>
+  
+</div>
+
+<div class="product">
+  <img src="shirt2.jpg">
+  <p class="product-name">White Kurta</p>
+  <button class="add-cart" onclick="addToCart('White Kurta')">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="pant1.jpg">
+  <p class="product-name">Cotton Pants</p>
+  <button class="add-cart" onclick="addToCart('Cotton Pants')">Add to Cart</button>
+</div>
+
+<script>
+function addToCart(product){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(product);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(product + " added to cart ✅");
+}
+</script>
+
+</body>
+</html>

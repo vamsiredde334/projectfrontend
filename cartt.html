@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+
+<style>
+body{font-family:poppins;background:#fff;padding:25px;}
+.cart-box{max-width:450px;margin:auto;background:#fff;padding:20px;border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h2{text-align:center;color:#0030a8;margin-bottom:20px;}
+.item{padding:12px;border-bottom:1px solid #ddd;font-size:17px;}
+.empty{text-align:center;color:#555;font-size:18px;padding:20px;}
+.back-btn{display:block;text-align:center;background:#0051ff;color:white;padding:10px 15px;
+border-radius:6px;text-decoration:none;margin-top:20px;}
+.back-btn:hover{background:#0023a3;}
+</style>
+
+</head>
+<body>
+
+<div class="cart-box">
+  <h2>Your Cart 🛒</h2>
+  <div id="cart-items"></div>
+
+  <!-- 👇 Return back to shopping page -->
+  <a href="shop.html" class="back-btn">Continue Shopping</a>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cart-items");
+
+if(cart.length === 0){
+  container.innerHTML = "<p class='empty'>Your cart is empty</p>";
+}
+else{
+  cart.forEach(item => {
+    container.innerHTML += `<p class="item">${item}</p>`;
+  });
+}
+</script>
+
+</body>
+</html>
